@@ -1,0 +1,14 @@
+Project 4 memory benchmark - one program run, December 1, 2026
+System: macOS 15.1 (24B2082), ARM64
+Page size: 16384 bytes (getconf PAGESIZE)
+Compiler: Apple clang version 16.0.0 (clang-1600.0.26.6)
+Build: make clean && make
+Flags: -std=c++11 -O2 -Wall -Wextra -Wpedantic
+Run: ./matrix
+
+Write Row: 0.021919800 seconds
+Write Col: 0.367900400 seconds
+Read Row:  0.022852900 seconds
+Read Col:  0.260881900 seconds
+
+Each time is the average of 10 full matrix passes in the order shown.
