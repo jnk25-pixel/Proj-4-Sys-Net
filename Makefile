@@ -1,33 +1,20 @@
-#
-# @file Makefile
-# @brief Build and clean the matrix memory-access benchmark.
-#
-# Run make to build the program and make clean to remove the executable.
-#
-
-# @brief C++ compiler used to build the program.
+# Use a C++11 compiler, optimize the benchmark, and enable common warnings.
 CXX = c++
-
-# @brief Enable C++11, optimization, and common compiler warnings.
 CXXFLAGS = -std=c++11 -O2 -Wall -Wextra -Wpedantic
-
-# @brief Optional link libraries; use LDLIBS=-lrt on systems that require it.
+# Extra libraries can be supplied when needed (for example, make LDLIBS=-lrt).
 LDLIBS =
 
-# @brief Declare targets that do not represent output files.
+# These names are commands rather than files produced by the build.
 .PHONY: all clean
 
-# @brief Build the matrix executable by default.
+# Running make with no arguments builds the matrix executable.
 all: matrix
 
-#
-# @brief Compile matrix.cpp into the matrix executable.
-#
-# $@ refers to the target, and $< refers to its first prerequisite.
-#
+# Rebuild matrix whenever matrix.cpp changes. $@ is the target and $< is
+# its first prerequisite, matrix.cpp.
 matrix: matrix.cpp
 	$(CXX) $(CXXFLAGS) -o $@ $< $(LDLIBS)
 
-# @brief Remove the compiled executable.
+# Remove the compiled executable; leave the source and reports intact.
 clean:
 	$(RM) matrix
